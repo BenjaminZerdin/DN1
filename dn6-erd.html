@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang='sl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>DN6: ER diagram - Katalog Šolskih Projektov</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css'>
+</head>
+<body>
+<main class='container'>
+<hgroup>
+<h1>Katalog Šolskih Projektov (SERŠ Portfolio)</h1>
+<p>DN6: Načrtovanje ER diagrama za projekt skupine</p>
+</hgroup>
+<p><strong>Skupina 2</strong> (Projekt 2)<br>Člani: Benjamin Žerdin, Gasper Meglic, Nik Slatensek<br>Predmet: Računalniški produkti in storitve (RPS), 2. letnik PTI, SERŠ Maribor</p>
+<h2>1. Entitetno-relacijski diagram (ERD)</h2>
+<p>Diagram je izpeljan iz žičnih modelov (DN5). Baza <code>katalog_projektov</code> vsebuje štiri povezane tabele.</p>
+<img src='erd.svg' alt='ER diagram baze katalog_projektov s tabelami uporabniki, projekti, komentarji in ocene'>
+<h2>2. Kratek opis tabel in relacij</h2>
+<article>
+<header><strong>uporabniki</strong></header>
+<p><strong>Kaj se shranjuje:</strong> dijaki in učitelji, ki imajo račun (ime, e-pošta, zgoščeno geslo, vloga, datum registracije). Tuji ključi: nima (je korenska tabela); nanjo se sklicujejo projekti, komentarji in ocene prek <code>uporabnik_id</code>.</p>
+<p><strong>Na žičnih modelih:</strong> zaslon Prijava/registracija (obrazec z imenom, e-pošto in geslom) ter ime avtorja na kartici projekta in pod komentarji.</p>
+</article>
+<article>
+<header><strong>projekti</strong></header>
+<p><strong>Kaj se shranjuje:</strong> javni profil projekta: naslov, opis rešitve, povezava do kode na GitHubu, povezava do slike zaslona, status (osnutek / objavljen) in datum objave.</p>
+<p><strong>Tuji ključ:</strong> <code>uporabnik_id</code> povezuje projekt z avtorjem v tabeli <code>uporabniki</code> (relacija 1:N, en uporabnik ima več projektov).</p>
+<p><strong>Na žičnih modelih:</strong> kartice na zaslonu Domov, podrobnosti na zaslonu Podrobnosti projekta in obrazec na zaslonu Dodaj projekt.</p>
+</article>
+<article>
+<header><strong>komentarji</strong></header>
+<p><strong>Kaj se shranjuje:</strong> besedilo komentarja in datum objave.</p>
+<p><strong>Tuja ključa:</strong> <code>projekt_id</code> (tabela <code>projekti</code>) in <code>uporabnik_id</code> (tabela <code>uporabniki</code>); vsak komentar pripada enemu projektu in ima enega avtorja (obe relaciji 1:N).</p>
+<p><strong>Na žičnih modelih:</strong> seznam komentarjev in polje za nov komentar na zaslonu Podrobnosti projekta.</p>
+</article>
+<article>
+<header><strong>ocene</strong></header>
+<p><strong>Kaj se shranjuje:</strong> ocena projekta (1 do 5) in datum ocene; kombinacija <code>projekt_id</code> + <code>uporabnik_id</code> je enolična, zato lahko vsak uporabnik projekt oceni samo enkrat (glasovanje).</p>
+<p><strong>Tuja ključa:</strong> <code>projekt_id</code> (tabela <code>projekti</code>) in <code>uporabnik_id</code> (tabela <code>uporabniki</code>), obe relaciji 1:N.</p>
+<p><strong>Na žičnih modelih:</strong> zvezdice za ocenjevanje na zaslonu Podrobnosti projekta ter povprečna ocena na karticah zaslona Domov.</p>
+</article>
+<p><a href='index.html'>Nazaj na predstavitev projekta</a></p>
+</main>
+</body>
+</html>
