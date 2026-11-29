@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang='sl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>DN3: Fizični model baze - Katalog Šolskih Projektov</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css'>
+</head>
+<body>
+<main class='container'>
+<hgroup>
+<h1>Katalog Šolskih Projektov (SERŠ Portfolio)</h1>
+<p>DN3: Izdelava fizičnega modela podatkovne baze</p>
+</hgroup>
+<p><strong>Skupina 2</strong> (Projekt 2)<br>Člani: Benjamin Žerdin, Gasper Meglic, Nik Slatensek</p>
+<p>Po vzoru pilotske aplikacije Šolski Oglasnik smo izdelali fizični model baze <code>katalog_projektov</code> s štirimi povezanimi tabelami (MySQL / MariaDB).</p>
+<h2>1. Grafični prikaz ER diagrama</h2>
+<img src='erd.svg' alt='ER diagram baze katalog_projektov'>
+<h2>2. SQL koda baze</h2>
+<pre><code>CREATE DATABASE IF NOT EXISTS katalog_projektov
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_slovenian_ci;
+USE katalog_projektov;
+
+CREATE TABLE uporabniki (
+  id INT NOT NULL AUTO_INCREMENT,
+  ime VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  geslo VARCHAR(255) NOT NULL,
+  vloga VARCHAR(20) NOT NULL DEFAULT 'dijak',
+  datum_registracije DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_uporabniki_email (email)
+) ENGINE=InnoDB;
+
+CREATE TABLE projekti (
+  id INT NOT NULL AUTO_INCREMENT,
+  uporabnik_id INT NOT NULL,
+  naslov VARCHAR(150) NOT NULL,
+  opis TEXT,
+  github_url VARCHAR(255),
+  slika_url VARCHAR(255),
+  status VARCHAR(20) NOT NULL DEFAULT 'osnutek',
+  datum_objave DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE komentarji (
+  id INT NOT NULL AUTO_INCREMENT,
+  projekt_id INT NOT NULL,
+  uporabnik_id INT NOT NULL,
+  besedilo TEXT NOT NULL,
+  datum_komentarja DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE ocene (
+  id INT NOT NULL AUTO_INCREMENT,
+  projekt_id INT NOT NULL,
+  uporabnik_id INT NOT NULL,
+  ocena TINYINT NOT NULL,
+  datum_ocene DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_ocene_projekt_uporabnik (projekt_id, uporabnik_id),
+  CONSTRAINT chk_ocene_ocena CHECK (ocena BETWEEN 1 AND 5)
+) ENGINE=InnoDB;
+
+ALTER TABLE projekti
+  ADD CONSTRAINT fk_projekti_uporabnik FOREIGN KEY (uporabnik_id) REFERENCES uporabniki (id) ON DELETE CASCADE;
+ALTER TABLE komentarji
+  ADD CONSTRAINT fk_komentarji_projekt FOREIGN KEY (projekt_id) REFERENCES projekti (id) ON DELETE CASCADE,
+  ADD CONSTRAINT fk_komentarji_uporabnik FOREIGN KEY (uporabnik_id) REFERENCES uporabniki (id) ON DELETE CASCADE;
+ALTER TABLE ocene
+  ADD CONSTRAINT fk_ocene_projekt FOREIGN KEY (projekt_id) REFERENCES projekti (id) ON DELETE CASCADE,
+  ADD CONSTRAINT fk_ocene_uporabnik FOREIGN KEY (uporabnik_id) REFERENCES uporabniki (id) ON DELETE CASCADE;</code></pre>
+<p><a href='dn6-erd.html'>DN6: opis tabel</a> | <a href='index.html'>Predstavitev projekta</a></p>
+</main>
+</body>
+</html>
