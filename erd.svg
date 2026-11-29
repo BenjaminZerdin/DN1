@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 620' font-family='Consolas, monospace' font-size='12'>
+<rect width='1000' height='620' fill='white'/>
+<text x='500' y='14' text-anchor='middle' font-size='14' font-weight='bold'>ERD - baza katalog_projektov (Katalog Šolskih Projektov)</text>
+<polyline points='360,130 160,130 160,250' fill='none' stroke='#333' stroke-width='1.5'/>
+<text x='340' y='124' font-weight='bold'>1</text><text x='166' y='244' font-weight='bold'>N</text>
+<polyline points='640,130 840,130 840,250' fill='none' stroke='#333' stroke-width='1.5'/>
+<text x='646' y='124' font-weight='bold'>1</text><text x='846' y='244' font-weight='bold'>N</text>
+<polyline points='360,510 160,510 160,388' fill='none' stroke='#333' stroke-width='1.5'/>
+<text x='340' y='504' font-weight='bold'>1</text><text x='166' y='404' font-weight='bold'>N</text>
+<polyline points='640,510 840,510 840,388' fill='none' stroke='#333' stroke-width='1.5'/>
+<text x='646' y='504' font-weight='bold'>1</text><text x='846' y='404' font-weight='bold'>N</text>
+<polyline points='500,430 500,224' fill='none' stroke='#333' stroke-width='1.5'/>
+<text x='506' y='420' font-weight='bold'>1</text><text x='506' y='242' font-weight='bold'>N</text>
+<rect x='360' y='30' width='280' height='204' fill='#f4f6f8' stroke='#1b6ca8' stroke-width='2'/><rect x='360' y='30' width='280' height='28' fill='#1b6ca8'/><text x='500' y='49' text-anchor='middle' fill='white' font-weight='bold' font-size='14'>projekti</text>
+<text x='368' y='74' font-weight='bold' fill='#b45309'>PK</text><text x='400' y='74'>id</text><text x='632' y='74' text-anchor='end' fill='#555'>INT</text>
+<text x='368' y='96' font-weight='bold' fill='#b45309'>FK</text><text x='400' y='96'>uporabnik_id</text><text x='632' y='96' text-anchor='end' fill='#555'>INT</text>
+<text x='368' y='118' font-weight='bold' fill='#b45309'></text><text x='400' y='118'>naslov</text><text x='632' y='118' text-anchor='end' fill='#555'>VARCHAR(150)</text>
+<text x='368' y='140' font-weight='bold' fill='#b45309'></text><text x='400' y='140'>opis</text><text x='632' y='140' text-anchor='end' fill='#555'>TEXT</text>
+<text x='368' y='162' font-weight='bold' fill='#b45309'></text><text x='400' y='162'>github_url</text><text x='632' y='162' text-anchor='end' fill='#555'>VARCHAR(255)</text>
+<text x='368' y='184' font-weight='bold' fill='#b45309'></text><text x='400' y='184'>slika_url</text><text x='632' y='184' text-anchor='end' fill='#555'>VARCHAR(255)</text>
+<text x='368' y='206' font-weight='bold' fill='#b45309'></text><text x='400' y='206'>status</text><text x='632' y='206' text-anchor='end' fill='#555'>VARCHAR(20)</text>
+<text x='368' y='228' font-weight='bold' fill='#b45309'></text><text x='400' y='228'>datum_objave</text><text x='632' y='228' text-anchor='end' fill='#555'>DATETIME</text>
+<rect x='20' y='250' width='280' height='138' fill='#f4f6f8' stroke='#1b6ca8' stroke-width='2'/><rect x='20' y='250' width='280' height='28' fill='#1b6ca8'/><text x='160' y='269' text-anchor='middle' fill='white' font-weight='bold' font-size='14'>komentarji</text>
+<text x='28' y='294' font-weight='bold' fill='#b45309'>PK</text><text x='60' y='294'>id</text><text x='292' y='294' text-anchor='end' fill='#555'>INT</text>
+<text x='28' y='316' font-weight='bold' fill='#b45309'>FK</text><text x='60' y='316'>projekt_id</text><text x='292' y='316' text-anchor='end' fill='#555'>INT</text>
+<text x='28' y='338' font-weight='bold' fill='#b45309'>FK</text><text x='60' y='338'>uporabnik_id</text><text x='292' y='338' text-anchor='end' fill='#555'>INT</text>
+<text x='28' y='360' font-weight='bold' fill='#b45309'></text><text x='60' y='360'>besedilo</text><text x='292' y='360' text-anchor='end' fill='#555'>TEXT</text>
+<text x='28' y='382' font-weight='bold' fill='#b45309'></text><text x='60' y='382'>datum_komentarja</text><text x='292' y='382' text-anchor='end' fill='#555'>DATETIME</text>
+<rect x='700' y='250' width='280' height='138' fill='#f4f6f8' stroke='#1b6ca8' stroke-width='2'/><rect x='700' y='250' width='280' height='28' fill='#1b6ca8'/><text x='840' y='269' text-anchor='middle' fill='white' font-weight='bold' font-size='14'>ocene</text>
+<text x='708' y='294' font-weight='bold' fill='#b45309'>PK</text><text x='740' y='294'>id</text><text x='972' y='294' text-anchor='end' fill='#555'>INT</text>
+<text x='708' y='316' font-weight='bold' fill='#b45309'>FK</text><text x='740' y='316'>projekt_id</text><text x='972' y='316' text-anchor='end' fill='#555'>INT</text>
+<text x='708' y='338' font-weight='bold' fill='#b45309'>FK</text><text x='740' y='338'>uporabnik_id</text><text x='972' y='338' text-anchor='end' fill='#555'>INT</text>
+<text x='708' y='360' font-weight='bold' fill='#b45309'></text><text x='740' y='360'>ocena</text><text x='972' y='360' text-anchor='end' fill='#555'>TINYINT</text>
+<text x='708' y='382' font-weight='bold' fill='#b45309'></text><text x='740' y='382'>datum_ocene</text><text x='972' y='382' text-anchor='end' fill='#555'>DATETIME</text>
+<rect x='360' y='430' width='280' height='160' fill='#f4f6f8' stroke='#1b6ca8' stroke-width='2'/><rect x='360' y='430' width='280' height='28' fill='#1b6ca8'/><text x='500' y='449' text-anchor='middle' fill='white' font-weight='bold' font-size='14'>uporabniki</text>
+<text x='368' y='474' font-weight='bold' fill='#b45309'>PK</text><text x='400' y='474'>id</text><text x='632' y='474' text-anchor='end' fill='#555'>INT</text>
+<text x='368' y='496' font-weight='bold' fill='#b45309'></text><text x='400' y='496'>ime</text><text x='632' y='496' text-anchor='end' fill='#555'>VARCHAR(100)</text>
+<text x='368' y='518' font-weight='bold' fill='#b45309'></text><text x='400' y='518'>email</text><text x='632' y='518' text-anchor='end' fill='#555'>VARCHAR(100) UQ</text>
+<text x='368' y='540' font-weight='bold' fill='#b45309'></text><text x='400' y='540'>geslo</text><text x='632' y='540' text-anchor='end' fill='#555'>VARCHAR(255)</text>
+<text x='368' y='562' font-weight='bold' fill='#b45309'></text><text x='400' y='562'>vloga</text><text x='632' y='562' text-anchor='end' fill='#555'>VARCHAR(20)</text>
+<text x='368' y='584' font-weight='bold' fill='#b45309'></text><text x='400' y='584'>datum_registracije</text><text x='632' y='584' text-anchor='end' fill='#555'>DATETIME</text>
+<text x='20' y='610' fill='#555'>PK = primarni ključ, FK = tuji ključ, UQ = UNIQUE, 1:N = ena proti mnogo</text>
+</svg>
