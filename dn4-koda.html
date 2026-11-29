@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='sl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>DN4: Pico.css - koda in povezave</title>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css'>
+</head>
+<body>
+<main class='container'>
+<hgroup>
+<h1>DN4: Oblikovanje spletnih strani s Pico.css</h1>
+<p>Benjamin Žerdin, Skupina 2 - Katalog Šolskih Projektov</p>
+</hgroup>
+<h2>URL naslovi</h2>
+<ul>
+<li><a href='pico1-kartice.html'>https://benjaminzerdin.github.io/DN1/pico1-kartice.html</a></li>
+<li><a href='pico2-obrazec.html'>https://benjaminzerdin.github.io/DN1/pico2-obrazec.html</a></li>
+<li><a href='pico3-tabela-nav.html'>https://benjaminzerdin.github.io/DN1/pico3-tabela-nav.html</a></li>
+</ul>
+<p>Repozitorij: <a href='https://github.com/BenjaminZerdin/DN1'>github.com/BenjaminZerdin/DN1</a></p>
+<h2>Koda</h2>
+<div id='koda'></div>
+<script>
+['pico1-kartice.html','pico2-obrazec.html','pico3-tabela-nav.html'].forEach(function(f){
+  fetch(f).then(function(r){return r.text();}).then(function(t){
+    var h=document.createElement('h3');h.textContent=f;
+    var p=document.createElement('pre');var c=document.createElement('code');c.textContent=t;p.appendChild(c);
+    var d=document.getElementById('koda');d.appendChild(h);d.appendChild(p);
+  });
+});
+</script>
+<p><a href='index.html'>Predstavitev projekta</a></p>
+</main>
+</body>
+</html>
